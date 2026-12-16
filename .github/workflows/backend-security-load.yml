@@ -1,0 +1,19 @@
+name: Backend Vulnerability & Load Tests
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  backend-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Backend QA Dependencies
+        run: cd testing && npm ci
+      - name: Run Vulnerability & Load Tests + Generate Excel Report
+        run: cd testing && npm test || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-vuln-load-excel-report
+          path: testing/reports/

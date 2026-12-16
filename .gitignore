@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs & runtime uploads
+logs/
+uploads/
+
+# Testing framework dependencies, env & generated reports
+testing/node_modules/
+testing/reports/
+testing/.env
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+*.log

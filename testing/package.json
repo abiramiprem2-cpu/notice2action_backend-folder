@@ -1,0 +1,22 @@
+{
+  "name": "notice2action-backend-qa",
+  "version": "1.0.0",
+  "description": "Defensive Vulnerability & Load Testing Suite for Notice2Action PHP/Python Backend",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/run-backend-qa.js",
+    "test:vuln": "mocha tests/vulnerability.test.js --timeout 20000",
+    "test:load": "mocha tests/load.test.js --timeout 60000",
+    "report:excel": "node scripts/generate-excel-report.js"
+  },
+  "dependencies": {
+    "autocannon": "^8.0.0",
+    "axios": "^1.7.9",
+    "chai": "^4.5.0",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "form-data": "^4.0.1",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.3"
+  }
+}
