@@ -1,0 +1,14 @@
+$kind: http-request
+description: Logs in the user and returns user info along with profile details.
+url: "{{base_url}}/auth/login.php"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "email": "maya.chen@northbridge.example",
+        "password": "password123"
+    }
+order: 2000

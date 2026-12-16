@@ -1,0 +1,5 @@
+$kind: collection
+description: Postman collection for Notice2Action backend authentication and profile endpoints.
+variables:
+  base_url: http://localhost/notice2action_backend
+  user_id: "1"

@@ -1,0 +1,17 @@
+$kind: http-request
+description: Updates full name, role, phone, and address without changing profile image.
+url: "{{base_url}}/profile/profile_edit.php"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "user_id": {{user_id}},
+        "name": "Maya Chen",
+        "role": "Student - Northbridge College",
+        "phone": "+1-555-0199",
+        "address": "Northbridge Campus Hall B"
+    }
+order: 3000

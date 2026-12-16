@@ -1,0 +1,18 @@
+$kind: http-request
+description: Updates profile image along with role and details using multipart/form-data.
+url: "{{base_url}}/profile/profile_edit.php"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: user_id
+      value: "{{user_id}}"
+    - type: text
+      key: role
+      value: Graduate Student
+    - type: file
+      key: image
+      src:
+        - ""
+order: 4000

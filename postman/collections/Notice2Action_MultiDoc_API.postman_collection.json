@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "Notice2Action Multi-Document API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost/notice2action_backend" }
+  ],
+  "item": [
+    {
+      "name": "Upload Document & OCR",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/documents/upload_document.php",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "user_id", "value": "1", "type": "text" },
+            { "key": "document_title", "value": "Lab Report", "type": "text" },
+            { "key": "raw_ocr_text", "value": "Patient: Ravi. Glucose: 148 mg/dL (Elevated). Follow-up on 2026-12-20.", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Classify Document",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/ai/classify_document.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"document_title\": \"Account Statement\",\n  \"document_text\": \"HDFC Bank Statement. Opening Balance: Rs. 25,000. Closing Balance: Rs. 18,400. UPI Debit Rs. 1,200.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Analyze Document (Domain-Specific)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/ai/analyze_document.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 1,\n  \"document_title\": \"Blood Test Report\",\n  \"doc_type\": \"Medical\",\n  \"document_text\": \"Patient Name: Ravi\\nHemoglobin: 11.2 g/dL (Low)\\nGlucose: 148 mg/dL (Elevated)\\nRecommended: Consult physician on 2026-12-20.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Ask Your Document (With Evidence)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/ai/ask_document.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"document_title\": \"Insurance Policy\",\n  \"document_text\": \"Policy No: INS-99210\\nSum Assured: Rs. 5,00,000\\nAnnual Premium: Rs. 12,500\\nRenewal Date: 31 Dec 2026\",\n  \"question\": \"What is the premium and renewal date?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Compare Two Documents",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/documents/compare_documents.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doc_a\": { \"title\": \"Jan Report\", \"text\": \"Glucose: 160 mg/dL\\nHbA1c: 7.4%\" },\n  \"doc_b\": { \"title\": \"Dec Report\", \"text\": \"Glucose: 132 mg/dL\\nHbA1c: 6.6%\" }\n}"
+        }
+      }
+    },
+    {
+      "name": "Document Analytics & Charts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/documents/analytics.php?user_id=1"
+      }
+    }
+  ]
+}

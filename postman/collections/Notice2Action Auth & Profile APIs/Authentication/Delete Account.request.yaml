@@ -1,0 +1,13 @@
+$kind: http-request
+description: Permanently deletes the user account and associated profile and avatar files.
+url: "{{base_url}}/auth/delete_account.php"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "user_id": {{user_id}}
+    }
+order: 4000

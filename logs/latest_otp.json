@@ -1,0 +1,11 @@
+{
+    "phone": "9876543210",
+    "clean_phone": "+919876543210",
+    "ten_digit": "9876543210",
+    "otp": "972044",
+    "purpose": "doc_protection",
+    "sent": false,
+    "gateway": "in_app_notification",
+    "details": "Logged locally and passed to Android notification shade",
+    "timestamp": "2026-12-04 03:56:41"
+}

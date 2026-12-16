@@ -1,0 +1,13 @@
+$kind: http-request
+description: Retrieves profile via POST body.
+url: "{{base_url}}/profile/profile_fetch.php"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "user_id": {{user_id}}
+    }
+order: 2000

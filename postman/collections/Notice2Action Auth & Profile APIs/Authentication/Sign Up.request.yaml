@@ -1,0 +1,16 @@
+$kind: http-request
+description: Registers a new user and automatically initializes their profile record.
+url: "{{base_url}}/auth/signup.php"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "name": "Maya Chen",
+        "email": "maya.chen@northbridge.example",
+        "password": "password123",
+        "role": "Student - Northbridge College"
+    }
+order: 1000

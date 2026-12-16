@@ -1,0 +1,7 @@
+$kind: http-request
+description: Retrieves user and profile data via GET query parameter.
+url: "{{base_url}}/profile/profile.php?user_id={{user_id}}"
+method: GET
+queryParams:
+  user_id: "{{user_id}}"
+order: 1000

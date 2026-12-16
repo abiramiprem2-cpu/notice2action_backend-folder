@@ -1,0 +1,18 @@
+$kind: http-request
+description: Adds or upserts profile details with image.
+url: "{{base_url}}/profile/profile_add.php"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: user_id
+      value: "{{user_id}}"
+    - type: text
+      key: role
+      value: Student - Northbridge College
+    - type: file
+      key: image
+      src:
+        - ""
+order: 5000
