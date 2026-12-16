@@ -1,0 +1,6 @@
+Patient Name: QA Patient
+Hospital: Apollo Diagnostics
+Hemoglobin: 11.2 g/dL (Low)
+Fasting Glucose: 148 mg/dL (Elevated)
+HbA1c: 7.2%
+Recommended: Consult physician for follow-up on 2026-12-22.

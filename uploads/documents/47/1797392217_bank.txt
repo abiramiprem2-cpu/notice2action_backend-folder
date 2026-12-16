@@ -1,0 +1,8 @@
+HDFC Bank Account Statement
+Account Number: XXXXXXXX4321
+IFSC: HDFC0000123
+Opening Balance: Rs. 45,000.00
+UPI Debit: Rs. 2,500.00
+NEFT Credit: Rs. 15,000.00
+Closing Balance: Rs. 57,500.00
+Credit Card Minimum Due on 2026-12-25.

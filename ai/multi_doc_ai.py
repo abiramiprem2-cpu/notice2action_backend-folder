@@ -298,7 +298,7 @@ def _analyze_bank(lines: List[str], text: str, dates: List[str]) -> Dict[str, An
 
 def _analyze_insurance(lines: List[str], text: str, dates: List[str]) -> Dict[str, Any]:
     amounts = _extract_amounts(text)
-    policy_nums = re.findall(r"(?:policy\s*(?:no\.?|number)?[:\s-]*)([A-Z0-9/-]{5,25})", text, re.I)
+    policy_nums = re.findall(r"(?:policy\s*(?:no\.?|number)\s*[:#-]*\s*)([A-Z0-9/-]{5,25})", text, re.I)
     coverage_lines = [
         l for l in lines
         if any(k in l.lower() for k in ["sum assured", "coverage", "premium", "deductible", "nominee", "renewal", "expiry", "maturity", "claim"])
